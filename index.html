@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7f8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23179b9e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='white'%3EAR%3C/text%3E%3C/svg%3E" />
     <title>Dental 3D Visual Guide — Chairside Patient Consultation</title>
     <meta
       name="description"
@@ -25,6 +27,17 @@
       <section id="hero-band" class="hero-split" aria-label="3D Dental Hero and Doctor Profile">
         <div id="hero" class="hero-visual" data-video-slot="hero_main">
           <canvas id="hero-canvas"></canvas>
+          <div class="gesture-hint hero-gesture-hint" aria-hidden="true">
+            <span class="gesture-icon-swipe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 12H16" />
+                <path d="M10.5 9.5L8 12l2.5 2.5" />
+                <path d="M13.5 9.5L16 12l-2.5 2.5" />
+              </svg>
+            </span>
+            <span class="hint-touch">Tap tooth to slice · Swipe to scrub · Pinch to zoom</span>
+            <span class="hint-desktop">Click tooth to slice · Drag to scrub</span>
+          </div>
         </div>
 
         <aside class="doctor-card" aria-label="Doctor Information">
@@ -61,10 +74,20 @@
           </nav>
 
           <p class="doctor-note">
-            Click any tooth in the hero to explode &amp; slice. Move your cursor across the 3D video cards below to inspect frame by frame.
+            <span class="hint-desktop">Click any tooth in the hero to explode &amp; slice. Move your cursor across the 3D video cards below to inspect frame by frame.</span>
+            <span class="hint-touch">Tap any tooth in the hero to explode &amp; slice. Swipe across the 3D cards below to inspect, or tap any card to open full view.</span>
           </p>
         </aside>
       </section>
+
+      <!-- Mobile-only subtle vertical explore cue (auto-fades on scroll) -->
+      <div id="swipe-up-hint" class="swipe-up-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5" />
+          <path d="M6 11l6-6 6 6" />
+        </svg>
+        <span>Swipe up to explore</span>
+      </div>
 
       <!-- ================================================================
            2. FOUR ALTERNATING 3D EXAMINE ROWS (EXACT SKETCH ORDER)
@@ -94,7 +117,8 @@
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Move Cursor · 180°</span>
+              <span class="hint-desktop">Move Cursor · 180°</span>
+              <span class="hint-touch">Swipe · Tap 3D</span>
             </span>
           </div>
 
@@ -152,7 +176,8 @@
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Move Cursor · 3D</span>
+              <span class="hint-desktop">Move Cursor · 3D</span>
+              <span class="hint-touch">Swipe · Tap 3D</span>
             </span>
           </div>
         </article>
@@ -176,7 +201,8 @@
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Move Cursor · 3D</span>
+              <span class="hint-desktop">Move Cursor · 3D</span>
+              <span class="hint-touch">Swipe · Tap 3D</span>
             </span>
           </div>
 
@@ -234,7 +260,8 @@
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Move Cursor · 3D</span>
+              <span class="hint-desktop">Move Cursor · 3D</span>
+              <span class="hint-touch">Swipe · Tap 3D</span>
             </span>
           </div>
         </article>
@@ -275,7 +302,8 @@
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Move Cursor · Bite</span>
+              <span class="hint-desktop">Move Cursor · Bite</span>
+              <span class="hint-touch">Swipe · Tap 3D</span>
             </span>
           </div>
         </div>
@@ -311,6 +339,7 @@
             <div class="zone-thumb visual-studio">
               <img src="/images/clean_side_upper.webp" alt="Side upper teeth — maxillary canines and premolars" loading="lazy" />
               <span class="rotate-mini" aria-hidden="true">↻</span>
+              <span class="touch-card-cue" aria-hidden="true">Tap to inspect</span>
             </div>
             <h3 class="zone-name">Side Upper</h3>
             <p class="zone-sub">Upper Canines &amp; Premolars</p>
@@ -326,6 +355,7 @@
             <div class="zone-thumb visual-studio">
               <img src="/images/clean_side_lower.webp" alt="Side lower teeth — mandibular canines and premolars" loading="lazy" />
               <span class="rotate-mini" aria-hidden="true">↻</span>
+              <span class="touch-card-cue" aria-hidden="true">Tap to inspect</span>
             </div>
             <h3 class="zone-name">Side Lower</h3>
             <p class="zone-sub">Lower Canines &amp; Premolars</p>
@@ -368,6 +398,7 @@
             <div class="pair-thumb visual-studio">
               <img src="/images/clean_front_up.webp" alt="Front up — upper anterior maxillary smile arch" loading="lazy" />
               <span class="rotate-mini" aria-hidden="true">↻</span>
+              <span class="touch-card-cue" aria-hidden="true">Tap to inspect</span>
             </div>
             <div class="pair-copy">
               <span class="field-label">Maxillary Arch</span>
@@ -394,6 +425,7 @@
             <div class="pair-thumb visual-studio">
               <img src="/images/clean_front_back.webp" alt="Front back — inner lingual arch view" loading="lazy" />
               <span class="rotate-mini" aria-hidden="true">↻</span>
+              <span class="touch-card-cue" aria-hidden="true">Tap to inspect</span>
             </div>
           </button>
         </div>
@@ -436,19 +468,43 @@
     </footer>
 
     <!-- ================================================================
-         INTERACTIVE 3D EXAMINE MODAL
+         INTERACTIVE 3D EXAMINE MODAL (DESKTOP) / BOTTOM SHEET (MOBILE)
          ================================================================ -->
     <div id="examine-modal" class="examine-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-backdrop" data-close-modal></div>
       <div class="modal-card">
+        <button type="button" id="modal-close-fab" class="modal-close-fab" data-close-modal aria-label="Close 3D viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
         <div class="modal-stage">
           <canvas id="modal-canvas"></canvas>
+          <div class="gesture-hint modal-stage-hint" aria-hidden="true">
+            <span class="gesture-icon-swipe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 12h10" />
+                <path d="M9.5 9.5L7 12l2.5 2.5" />
+                <path d="M14.5 9.5L17 12l-2.5 2.5" />
+              </svg>
+            </span>
+            <span id="modal-gesture-text">Drag to rotate · Pinch to zoom</span>
+          </div>
         </div>
         <div class="modal-info">
-          <p id="modal-kicker" class="row-kicker">3D Examination</p>
-          <h3 id="modal-title" class="modal-title">Teeth</h3>
-          <p id="modal-desc" class="row-desc"></p>
-          <p id="modal-teeth" class="modal-teeth"></p>
+          <button type="button" id="sheet-handle" class="sheet-handle" aria-label="Collapse or expand details" aria-expanded="true">
+            <span class="sheet-handle-bar"></span>
+          </button>
+          <div class="sheet-header">
+            <div>
+              <p id="modal-kicker" class="row-kicker">3D Examination</p>
+              <h3 id="modal-title" class="modal-title">Teeth</h3>
+            </div>
+          </div>
+          <div class="sheet-body">
+            <p id="modal-desc" class="row-desc"></p>
+            <p id="modal-teeth" class="modal-teeth"></p>
+          </div>
           <div class="modal-actions">
             <button type="button" class="btn-outline" id="modal-reset">Reset Angle</button>
             <button type="button" class="btn-solid" data-close-modal>Close</button>
