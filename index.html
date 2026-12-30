@@ -389,45 +389,60 @@
                 [photo] Front Up   |   Front Back [photo]
              ================================================================ -->
         <div class="pair-grid">
-          <button
-            type="button"
+          <div
             class="pair-card"
+            role="button"
+            tabindex="0"
             data-examine="front-up"
             data-video-slot="front_up"
+            aria-label="Swipe or move cursor to orbit the front-up maxillary smile arch, tap to inspect closely"
           >
-            <div class="pair-thumb visual-studio">
-              <img src="/images/clean_front_up.webp" alt="Front up — upper anterior maxillary smile arch" loading="lazy" />
+            <div
+              class="pair-thumb visual-studio scrub-box"
+              data-scrub-folder="/frames_front_up_clean/"
+              data-scrub-count="70"
+              data-scrub-start="1"
+              data-scrub-bg="#d5dfe1"
+            >
+              <canvas></canvas>
               <span class="rotate-mini" aria-hidden="true">↻</span>
-              <span class="touch-card-cue" aria-hidden="true">Tap to inspect</span>
             </div>
             <div class="pair-copy">
               <span class="field-label">Maxillary Arch</span>
               <h3 class="pair-name">Front Up</h3>
               <p class="pair-desc">
-                Upper Central Incisors, Lateral Incisors &amp; Canines framing the natural smile line and upper overjet.
+                <span class="hint-desktop">Move your cursor left to right to orbit from side premolars to the upper smile arch—framing central incisors, lateral incisors, and canines.</span>
+                <span class="hint-touch">Swipe left to right to orbit from side premolars to the upper smile arch—tap to inspect incisors and canines closely.</span>
               </p>
             </div>
-          </button>
+          </div>
 
-          <button
-            type="button"
+          <div
             class="pair-card reverse"
+            role="button"
+            tabindex="0"
             data-examine="front-back"
             data-video-slot="front_back"
+            aria-label="Swipe or move cursor to open and close the front-back jaw view, tap to inspect closely"
           >
             <div class="pair-copy">
               <span class="field-label">Lingual View</span>
               <h3 class="pair-name">Front Back</h3>
               <p class="pair-desc">
-                Inner back surfaces of the front teeth and lower arch—essential for checking hidden plaque, tartar, and bite contact.
+                <span class="hint-desktop">Move your cursor across the jaw to watch upper &amp; lower teeth close—revealing inner biting surfaces, plaque zones, and bite contact.</span>
+                <span class="hint-touch">Swipe across the jaw to watch upper &amp; lower teeth close—tap to inspect inner biting surfaces and bite contact.</span>
               </p>
             </div>
-            <div class="pair-thumb visual-studio">
-              <img src="/images/clean_front_back.webp" alt="Front back — inner lingual arch view" loading="lazy" />
+            <div
+              class="pair-thumb visual-studio scrub-box"
+              data-scrub-folder="/frames_front_back_clean/"
+              data-scrub-count="70"
+              data-scrub-bg="#d0d9da"
+            >
+              <canvas></canvas>
               <span class="rotate-mini" aria-hidden="true">↻</span>
-              <span class="touch-card-cue" aria-hidden="true">Tap to inspect</span>
             </div>
-          </button>
+          </div>
         </div>
 
         <!-- Full-Skull Neurovascular Context Strip (live cursor-scrubbed translucent skull & nerve impulse video!) -->
